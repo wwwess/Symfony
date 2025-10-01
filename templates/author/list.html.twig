@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Authors List{% endblock %}
+
+{% block body %}
+    <h1>Authors</h1>
+
+    {% if authors is defined and authors is not empty %}
+        <ul>
+            {% for author in authors %}
+                <li>
+                    <img src="{{ author.picture }}" alt="{{ author.username }}" width="50">
+                    <strong>{{ author.username|upper }}</strong>
+                    <a href="{{ path('author_details', {id: author.id}) }}">Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <p>Total Authors: {{ totalAuthors }}</p>
+        <p>Total Books: {{ totalBooks }}</p>
+    {% else %}
+        <p>No authors found.</p>
+    {% endif %}
+{% endblock %}
